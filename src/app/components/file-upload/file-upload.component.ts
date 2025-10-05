@@ -65,5 +65,14 @@ export class FileUploadComponent implements OnInit {
       }
     }
   }
+
+  deleteFile(name:any){
+    this.uploadService.deleteFiles(name).subscribe({
+        next: (event: any) => {
+          this.fileInfos = this.uploadService.getFiles();
+        }
+      }
+    );
+  }
 }
 

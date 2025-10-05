@@ -27,4 +27,8 @@ export class FileUploadService {
   getFiles(): Observable<any> {
     return this.http.get(`${this.baseUrl}/file/allFiles`);
   }
+
+  deleteFiles(name: any): Observable<any> {
+    return this.http.delete(`${this.baseUrl}/file/name/${name}`);
+  }
 }
